@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-hero-en-dark.webp">
-  <img src="docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="Banner do dsh-store-replenish: uma linha loja-SKU (Shanghai Jing'an, SKU-SN-001: média 10, estoque 20, trânsito 10, MOQ 24) medida numa régua de nível de estoque até a meta de 100, com 30 disponíveis e lacuna de 70, e então empacotada numa escada de MOQ de 3 pacotes de 24, resultando em 72 unidades sugeridas e valor estimado de 928,80">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="Banner do dsh-store-replenish: uma linha loja-SKU (Shanghai Jing'an, SKU-SN-001: média 10, estoque 20, trânsito 10, MOQ 24) medida numa régua de nível de estoque até a meta de 100, com 30 disponíveis e lacuna de 70, e então empacotada numa escada de MOQ de 3 pacotes de 24, resultando em 72 unidades sugeridas e valor estimado de 928,80">
 </picture>
 
 # dsh-store-replenish
@@ -41,8 +41,8 @@ Lê o CSV de vendas e estoque por loja-SKU indicado pelo usuário e calcula uma 
 - **Não serve:** emitir pedidos de compra, transferências ou integração com ERP/POS/WMS; multiarmazém, multimoeada, impostos ou preços com imposto; promoções, sazonalidade, validade, lotes ou vencimento; EOQ, custo de carregamento, nível de serviço ou otimização de estoque de segurança (os dias de segurança são uma entrada); ler Excel/PDF/imagens diretamente (exporte antes para CSV); tratar a sugestão como compromisso de compra.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-store-replenish: um CSV de vendas e estoque por loja-SKU de 10 colunas (16 linhas) → replenish_suggest mede meta, disponível e lacuna por linha numa régua de nível de estoque e arredonda a lacuna pela escada de MOQ (R0) → replenish_plan agrega as linhas em planos por loja ordenados por risco de ruptura (R0) → replenish_export grava um CSV de reposição de 13 colunas em $DSH_HOME/dsh-store-replenish/exports/ (R1); o CSV de origem é somente leitura e nada sai da máquina">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-store-replenish: um CSV de vendas e estoque por loja-SKU de 10 colunas (16 linhas) → replenish_suggest mede meta, disponível e lacuna por linha numa régua de nível de estoque e arredonda a lacuna pela escada de MOQ (R0) → replenish_plan agrega as linhas em planos por loja ordenados por risco de ruptura (R0) → replenish_export grava um CSV de reposição de 13 colunas em $DSH_HOME/dsh-store-replenish/exports/ (R1); o CSV de origem é somente leitura e nada sai da máquina">
 </picture>
 
 ## Instalação em três passos
@@ -163,13 +163,13 @@ Ou reproduza a amostra incluída e compare com o arquivo de referência (uma exe
 node samples/quickstart/run.mjs --check
 ```
 
-![Saída real do quickstart do dsh-store-replenish](docs/assets/quickstart.png)
+![Saída real do quickstart do dsh-store-replenish](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/quickstart.png)
 
 A amostra são 16 linhas sintéticas (2 lojas × 8 SKUs). Contém um SKU de baixo giro (Chengdu, álcool em gel 500 ml, giro 100 dias) e dois SKUs com risco de ruptura (Shanghai, biscoito de soda 400 g e leite fresco 950 ml). Também cobre um múltiplo exato de MOQ (12 → 12), um não múltiplo (70 → 72), uma lacuna exatamente zero (Shanghai, ração seca para gatos) e um SKU sem vendas (Chengdu, álcool em gel). O arquivo de referência `samples/quickstart/expected/result.json` é a saída real de `node samples/quickstart/run.mjs --json`, não escrito à mão; a captura é a saída real de `--check` e os hashes do comando e da saída estão em `screenshots.json`.
 
 *Observed from `src/plugin/tools.ts:159-168` (a linha de render de `replenish_suggest`) e `docs/assets/quickstart.log`*
 
-![Saída real do quickstart do dsh-store-replenish](docs/assets/dsh-store-replenish-demo.gif)
+![Saída real do quickstart do dsh-store-replenish](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-demo.gif)
 
 *A versão animada da mesma execução.*
 

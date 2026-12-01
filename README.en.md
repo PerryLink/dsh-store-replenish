@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-hero-en-dark.webp">
-  <img src="docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="dsh-store-replenish banner: one store-SKU row (Shanghai Jing'an, SKU-SN-001: daily 10, stock 20, in-transit 10, MOQ 24) measured on a stock-level gauge to a target of 100 with 30 available and a gap of 70, then packed on a MOQ ladder into 3 packs of 24, giving a suggested 72 units and 928.80 estimated value">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="dsh-store-replenish banner: one store-SKU row (Shanghai Jing'an, SKU-SN-001: daily 10, stock 20, in-transit 10, MOQ 24) measured on a stock-level gauge to a target of 100 with 30 available and a gap of 70, then packed on a MOQ ladder into 3 packs of 24, giving a suggested 72 units and 928.80 estimated value">
 </picture>
 
 # dsh-store-replenish
@@ -41,8 +41,8 @@ Read a user-named store-SKU sales/inventory CSV and compute one suggested replen
 - **Does not fit:** raising purchase orders, transfers or ERP/POS/WMS integration; multi-warehouse, multi-currency, tax or tax-inclusive pricing; promotions, seasons, shelf life, batches or expiry; EOQ, carrying cost, service level or safety-stock optimisation (safety days are an input); reading Excel/PDF/images directly (export CSV first); treating a suggestion as a purchasing commitment.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="dsh-store-replenish structure: a 10-column store-SKU sales/inventory CSV (16 rows) → replenish_suggest measures target, available and gap per row on a stock-level gauge, then rounds the gap along the MOQ ladder into a suggested quantity (R0) → replenish_plan rolls the rows up into per-store plans ranked by stockout risk (R0) → replenish_export writes a fixed 13-column replenishment CSV under $DSH_HOME/dsh-store-replenish/exports/ (R1); the source CSV stays read-only and nothing leaves the machine">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="dsh-store-replenish structure: a 10-column store-SKU sales/inventory CSV (16 rows) → replenish_suggest measures target, available and gap per row on a stock-level gauge, then rounds the gap along the MOQ ladder into a suggested quantity (R0) → replenish_plan rolls the rows up into per-store plans ranked by stockout risk (R0) → replenish_export writes a fixed 13-column replenishment CSV under $DSH_HOME/dsh-store-replenish/exports/ (R1); the source CSV stays read-only and nothing leaves the machine">
 </picture>
 
 ## Three-step setup
@@ -163,13 +163,13 @@ Or reproduce the bundled sample and compare with the golden file (a real run —
 node samples/quickstart/run.mjs --check
 ```
 
-![Real dsh-store-replenish quickstart run output](docs/assets/quickstart.png)
+![Real dsh-store-replenish quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/quickstart.png)
 
 The sample is 16 synthetic rows (2 stores × 8 SKUs). It contains one slow-moving SKU (Chengdu, hand sanitizer 500 ml, turnover 100 days) and two stockout-risk SKUs (Shanghai, soda crackers 400 g and fresh milk 950 ml). It also covers an exact MOQ multiple (12 → 12), a non-multiple (70 → 72), an exact-zero gap (Shanghai, dry cat food) and a SKU with no sales at all (Chengdu, hand sanitizer). The golden file `samples/quickstart/expected/result.json` is the real stdout of `node samples/quickstart/run.mjs --json`, not hand-written; the screenshot is the real `--check` terminal output, and the command and output hashes are recorded in `screenshots.json`.
 
 *Observed from `src/plugin/tools.ts:159-168` (the `replenish_suggest` render line) and `docs/assets/quickstart.log`*
 
-![Real dsh-store-replenish quickstart run output](docs/assets/dsh-store-replenish-demo.gif)
+![Real dsh-store-replenish quickstart run output](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-demo.gif)
 
 *The animated version of the same run.*
 

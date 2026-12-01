@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-hero-en-dark.webp">
-  <img src="docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="dsh-store-replenish बैनर: एक स्टोर-SKU पंक्ति (Shanghai Jing'an, SKU-SN-001: दैनिक 10, स्टॉक 20, ट्रांज़िट 10, MOQ 24) को स्टॉक-लेवल गेज पर नापकर लक्ष्य 100, उपलब्ध 30 और खाई 70 मिलती है, फिर MOQ सीढ़ी से 24 की 3 पैक बनती हैं, यानी सुझाव 72 इकाई और अनुमानित मूल्य 928.80">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="dsh-store-replenish बैनर: एक स्टोर-SKU पंक्ति (Shanghai Jing'an, SKU-SN-001: दैनिक 10, स्टॉक 20, ट्रांज़िट 10, MOQ 24) को स्टॉक-लेवल गेज पर नापकर लक्ष्य 100, उपलब्ध 30 और खाई 70 मिलती है, फिर MOQ सीढ़ी से 24 की 3 पैक बनती हैं, यानी सुझाव 72 इकाई और अनुमानित मूल्य 928.80">
 </picture>
 
 # dsh-store-replenish
@@ -41,8 +41,8 @@ dsh plugin --profile <profile> add dsh-store-replenish
 - **उपयुक्त नहीं:** खरीद ऑर्डर जारी करना, ट्रांसफ़र या ERP/POS/WMS एकीकरण; मल्टी-वेयरहाउस, मल्टी-करेंसी, कर या कर-सहित मूल्य; प्रमोशन, मौसम, शेल्फ लाइफ़, बैच या एक्सपायरी; EOQ, कैरिंग कॉस्ट, सर्विस लेवल या सेफ्टी-स्टॉक ऑप्टिमाइज़ेशन (सेफ्टी दिन इनपुट हैं); सीधे Excel/PDF/इमेज पढ़ना (पहले CSV निर्यात करें); सुझाव को खरीद प्रतिबद्धता मानना।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="dsh-store-replenish संरचना: 10 कॉलम वाली स्टोर-SKU बिक्री/इन्वेंटरी CSV (16 पंक्तियाँ) → replenish_suggest हर पंक्ति का लक्ष्य, उपलब्ध और खाई स्टॉक-लेवल गेज पर नापकर MOQ सीढ़ी से सुझाई मात्रा निकालता है (R0) → replenish_plan पंक्तियों को स्टॉकआउट जोखिम क्रम में प्रति-स्टोर योजना में समेटता है (R0) → replenish_export $DSH_HOME/dsh-store-replenish/exports/ में 13 कॉलम वाली पुनःपूर्ति CSV लिखता है (R1); स्रोत CSV केवल पढ़ने योग्य रहती है और कुछ भी बाहर नहीं जाता">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="dsh-store-replenish संरचना: 10 कॉलम वाली स्टोर-SKU बिक्री/इन्वेंटरी CSV (16 पंक्तियाँ) → replenish_suggest हर पंक्ति का लक्ष्य, उपलब्ध और खाई स्टॉक-लेवल गेज पर नापकर MOQ सीढ़ी से सुझाई मात्रा निकालता है (R0) → replenish_plan पंक्तियों को स्टॉकआउट जोखिम क्रम में प्रति-स्टोर योजना में समेटता है (R0) → replenish_export $DSH_HOME/dsh-store-replenish/exports/ में 13 कॉलम वाली पुनःपूर्ति CSV लिखता है (R1); स्रोत CSV केवल पढ़ने योग्य रहती है और कुछ भी बाहर नहीं जाता">
 </picture>
 
 ## तीन चरणों में शुरुआत
@@ -163,13 +163,13 @@ store,sku,name,sales_qty,stock_qty,in_transit,safety_days,cycle_days,moq,unit_pr
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-store-replenish quickstart का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-store-replenish quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/quickstart.png)
 
 नमूना 16 कृत्रिम पंक्तियाँ हैं (2 स्टोर × 8 SKU)। इसमें एक धीमी गति वाला SKU (Chengdu, हैंड सैनिटाइज़र 500 ml, टर्नओवर 100 दिन) और दो स्टॉकआउट-जोखिम वाले SKU (Shanghai, सोडा क्रैकर 400 g और ताज़ा दूध 950 ml) हैं। इसमें सटीक MOQ गुणक (12 → 12), गैर-गुणक (70 → 72), बिल्कुल शून्य खाई (Shanghai, सूखा बिल्ली भोजन) और बिना बिक्री वाला SKU (Chengdu, हैंड सैनिटाइज़र) भी शामिल हैं। गोल्डन फ़ाइल `samples/quickstart/expected/result.json` असल में `node samples/quickstart/run.mjs --json` का आउटपुट है, हाथ से लिखा नहीं; स्क्रीनशॉट `--check` का वास्तविक टर्मिनल आउटपुट है और कमांड तथा आउटपुट हैश `screenshots.json` में दर्ज हैं।
 
 *Observed from `src/plugin/tools.ts:159-168` (`replenish_suggest` की रेंडर पंक्ति) तथा `docs/assets/quickstart.log`*
 
-![dsh-store-replenish quickstart का वास्तविक आउटपुट](docs/assets/dsh-store-replenish-demo.gif)
+![dsh-store-replenish quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 

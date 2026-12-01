@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-store-replenish-hero-zh-light.webp" width="100%" alt="dsh-store-replenish 横幅：一条门店-SKU 行（上海静安店 SKU-SN-001，日均 10 件、库存 20、在途 10、起订量 24）在库存量尺上量出目标 100、可用 30、缺口 70，再沿起订量阶梯压成 3 包 24 件，得到建议 72 件、预估 ¥928.80">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-zh-light.webp" width="100%" alt="dsh-store-replenish 横幅：一条门店-SKU 行（上海静安店 SKU-SN-001，日均 10 件、库存 20、在途 10、起订量 24）在库存量尺上量出目标 100、可用 30、缺口 70，再沿起订量阶梯压成 3 包 24 件，得到建议 72 件、预估 ¥928.80">
 </picture>
 
 # dsh-store-replenish
@@ -41,8 +41,8 @@ dsh plugin --profile <profile> add dsh-store-replenish
 - **不适合**：自动下采购单、自动调拨或对接 ERP / POS / WMS；多仓、多币种、税率或含税价换算；促销、季节、保质期、批次或效期建模；EOQ、持有成本、服务水平或安全库存优化（安全天数由你输入）；直接读 Excel / PDF / 图片（请先导出成 CSV）；把建议当成采购承诺。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-store-replenish-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="dsh-store-replenish 结构：10 列门店-SKU 销售库存 CSV（16 行）→ replenish_suggest 逐行在库存量尺上量出目标、可用与缺口，再沿起订量阶梯取整成建议量（R0）→ replenish_plan 汇总成按缺货风险排序的门店补货单（R0）→ replenish_export 写成固定 13 列的补货 CSV 落到 $DSH_HOME/dsh-store-replenish/exports/（R1）；源 CSV 只读、全程不联网">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-flow-v5-light.svg" width="100%" alt="dsh-store-replenish 结构：10 列门店-SKU 销售库存 CSV（16 行）→ replenish_suggest 逐行在库存量尺上量出目标、可用与缺口，再沿起订量阶梯取整成建议量（R0）→ replenish_plan 汇总成按缺货风险排序的门店补货单（R0）→ replenish_export 写成固定 13 列的补货 CSV 落到 $DSH_HOME/dsh-store-replenish/exports/（R1）；源 CSV 只读、全程不联网">
 </picture>
 
 ## 三步上手
@@ -153,13 +153,13 @@ dsh plugin --profile <profile> add dsh-store-replenish
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-store-replenish quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-store-replenish quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/quickstart.png)
 
 样例是 16 行合成数据（2 家门店 × 8 个 SKU），含 1 个滞销 SKU（成都高新店 `抑菌洗手液 500ml`，周转 100 天）和 2 个缺货风险 SKU（上海静安店 `苏打饼干 400g`、`鲜牛奶 950ml`）。样例同时覆盖 MOQ 正好整倍（`每日坚果` 12 → 12）与非整倍（`苏打饼干` 70 → 72）、缺口正好为 0（上海 `成猫粮`）和完全无销量（成都 `抑菌洗手液`）。金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图是 `--check` 的真实终端输出，命令与输出哈希记录在 `screenshots.json`。
 
 *Observed from `src/plugin/tools.ts:159-168`（`replenish_suggest` 的渲染行）与 `docs/assets/quickstart.log`*
 
-![dsh-store-replenish quickstart 真实运行输出](docs/assets/dsh-store-replenish-demo.gif)
+![dsh-store-replenish quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-demo.gif)
 
 *同一段真实运行的动图版本。*
 
