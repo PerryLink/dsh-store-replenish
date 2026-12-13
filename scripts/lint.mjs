@@ -61,7 +61,7 @@ for (const entry of [
 }
 
 const readmeZh = read('README.md')
-const readme = read('README.en.md')
+const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
 for (const [label, textValue, patterns] of [
   [
@@ -102,12 +102,12 @@ check(demo?.prompt && readmeZh.includes(demo.prompt.slice(0, 12)), 'README must 
 check(/R0/.test(readmeZh) && /R1/.test(readmeZh), 'README must mark R0/R1 risk levels')
 check(readme.includes(demo?.prompt?.slice(0, 12) ?? 'x'), 'README.en must contain the demo prompt')
 
-for (const name of ['README.es.md', 'README.pt.md', 'README.hi.md']) {
+for (const name of ['README-es.md', 'README-pt.md', 'README-hi.md']) {
   const textValue = read(name)
   check(textValue.includes('dsh-store-replenish'), `${name} must name the package`)
   check(textValue.length > 300, `${name} looks too short`)
 }
-check(/Apache-2\.0/.test(read('README.es.md')), 'README.es must carry the license line')
+check(/Apache-2\.0/.test(read('README-es.md')), 'README.es must carry the license line')
 
 const REQUIRED_CODES = ['E_REPL_QTY', 'E_REPL_CSV_ROW', 'E_REPL_EMPTY', 'E_REPL_PATH_INVALID']
 const troubleCodes = new Set([...troubleshooting.matchAll(/\bE_REPL_[A-Z0-9_]+\b/g)].map((match) => match[0]))
