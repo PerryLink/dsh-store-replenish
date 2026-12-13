@@ -155,13 +155,13 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-store-replenish quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/quickstart.png)
 
-样例是 16 行合成数据（2 家门店 × 8 个 SKU），含 1 个滞销 SKU（成都高新店 `抑菌洗手液 500ml`，周转 100 天）和 2 个缺货风险 SKU（上海静安店 `苏打饼干 400g`、`鲜牛奶 950ml`）。样例同时覆盖 MOQ 正好整倍（`每日坚果` 12 → 12）与非整倍（`苏打饼干` 70 → 72）、缺口正好为 0（上海 `成猫粮`）和完全无销量（成都 `抑菌洗手液`）。金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图是 `--check` 的真实终端输出，命令与输出哈希记录在 `screenshots.json`。
+样例是 16 行合成数据（2 家门店 × 8 个 SKU），含 1 个滞销 SKU（成都高新店 `抑菌洗手液 500ml`，周转 100 天）和 2 个缺货风险 SKU（上海静安店 `苏打饼干 400g`、`鲜牛奶 950ml`）。样例同时覆盖 MOQ 正好整倍（`每日坚果` 12 → 12）与非整倍（`苏打饼干` 70 → 72）、缺口正好为 0（上海 `成猫粮`）和完全无销量（成都 `抑菌洗手液`）。金标 `samples/quickstart/expected/result.json` 由 `node samples/quickstart/run.mjs --json` 真实产生，不是手写；截图是 `--check` 的终端输出示意渲染，命令与输出哈希记录在 `screenshots.json`。
 
 *Observed from `src/plugin/tools.ts:159-168`（`replenish_suggest` 的渲染行）与 `docs/assets/quickstart.log`*
 
 ![dsh-store-replenish quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-demo.gif)
 
-*同一段真实运行的动图版本。*
+*同一段命令输出的示意动图版本（Illustrative mockup）。*
 
 ## 实测数据
 
@@ -349,7 +349,7 @@ node scripts/gate.mjs                    # lint + acceptance + ACCEPTANCE.csv �
 node samples/quickstart/run.mjs --check  # 合成样例，应输出 quickstart ok
 ```
 
-TypeScript 源码在 `src/`（`src/core/` 负责 CSV 解析、补货计算、MOQ 取整、整数分金额、导出与路径安全；`src/plugin/` 负责宿主面与工具注册），构建产物在 `lib/`；随包样例在 `samples/quickstart/`。当前版本 `0.2.6`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败。
+TypeScript 源码在 `src/`（`src/core/` 负责 CSV 解析、补货计算、MOQ 取整、整数分金额、导出与路径安全；`src/plugin/` 负责宿主面与工具注册），构建产物在 `lib/`；随包样例在 `samples/quickstart/`。当前版本 `0.2.7`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败。
 
 开头 hero 与结构图都由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（hero 用 Python + Pillow 渲染成 1440×576 的 webp，结构图是手写 SVG，缺 CJK 字体会直接报错退出）：`python scripts/gen-readme-assets.py` 可重复执行，输出 `docs/assets/dsh-store-replenish-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-store-replenish-flow-v5-{light,dark}.svg`；图里的数字直接读 `samples/quickstart/expected/result.json`，不会和金标漂移。本仓没有 benchmark 数据集，因此不画 evidence 图。
 

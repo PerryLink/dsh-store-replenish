@@ -171,7 +171,7 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-store-replenish quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-demo.gif)
 
-*उसी असली रन का एनिमेटेड संस्करण।*
+*उसी इलस्ट्रेटिव मॉकअप का एनिमेटेड संस्करण।*
 
 ## मापे गए आँकड़े
 

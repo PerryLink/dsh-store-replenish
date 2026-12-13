@@ -157,7 +157,7 @@ Pega esta línea (es el `dsh.demo.prompt` incluido en `package.json`):
 用这份 2 门店 × 8 SKU 的销售库存表，按 30 天窗口算补货建议，汇总成门店补货单并导出补货 CSV。
 ```
 
-O reproduce la muestra incluida y compárala con el archivo de referencia (una ejecución real — la captura viene de este comando):
+O reproduce la muestra incluida y compárala con el archivo de referencia (una mockup ilustrativo (salida real renderizada) — la captura viene de este comando):
 
 ```sh
 node samples/quickstart/run.mjs --check
