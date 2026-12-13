@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: the Hindi README now uses the standard version-declaration wording (वर्तमान संस्करण, `0.2.9`), matching the other four editions. No code/API change.
+
 ## [0.2.9] - 2026-12-13
 
 ### Changed
