@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="Banner do dsh-store-replenish: uma linha loja-SKU (Shanghai Jing'an, SKU-SN-001: média 10, estoque 20, trânsito 10, MOQ 24) medida numa régua de nível de estoque até a meta de 100, com 30 disponíveis e lacuna de 70, e então empacotada numa escada de MOQ de 3 pacotes de 24, resultando em 72 unidades sugeridas e valor estimado de 928,80">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-store-replenish: a chamada replenish_suggest expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resumo de sugestões de reposição (janela de 30 dias: 16 linhas loja-SKU, 11 linhas de encomenda, 398 unidades, 4.768,80, 2 riscos de rutura, 1 de baixa rotação)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>replenish_suggest</code> — a entrada é a amostra incluída no repositório <code>samples/quickstart/input/store-replenish.csv</code> e a saída é o resumo de sugestões de reposição (janela de 30 dias: 16 linhas loja-SKU, 11 linhas de encomenda, 398 unidades, 4.768,80, 2 riscos de rutura, 1 de baixa rotação). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-store-replenish
 
@@ -365,9 +364,9 @@ node scripts/gate.mjs                    # lint + aceitação + cada linha de AC
 node samples/quickstart/run.mjs --check  # amostra sintética, deve imprimir quickstart ok
 ```
 
-O código TypeScript está em `src/` (`src/core/` concentra parsing de CSV, cálculo de reposição, arredondamento ao MOQ, dinheiro em centavos inteiros, exportação e segurança de caminho; `src/plugin/` concentra a face do host e o registro de ferramentas); a compilação sai em `lib/`; a amostra incluída está em `samples/quickstart/`. Versão atual `0.2.1` (igual ao `package.json`). Os testes rodam com `node --test test/*.test.mjs`; skips por falta de amostra pública são normais, não falhas.
+O código TypeScript está em `src/` (`src/core/` concentra parsing de CSV, cálculo de reposição, arredondamento ao MOQ, dinheiro em centavos inteiros, exportação e segurança de caminho; `src/plugin/` concentra a face do host e o registro de ferramentas); a compilação sai em `lib/`; a amostra incluída está em `samples/quickstart/`. Versão atual `0.2.9` (igual ao `package.json`). Os testes rodam com `node --test test/*.test.mjs`; skips por falta de amostra pública são normais, não falhas.
 
-O banner de cabeçalho e o diagrama de estrutura são gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (o banner é um webp de 1440×576 renderizado com Python + Pillow e o diagrama é SVG escrito à mão; se faltar fonte CJK o script aborta com erro claro): `python scripts/gen-readme-assets.py` pode ser repetido e grava `docs/assets/dsh-store-replenish-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-store-replenish-flow-v5-{light,dark}.svg`. Todos os números das figuras são lidos de `samples/quickstart/expected/result.json`, então não divergem do arquivo dourado. Este repositório não traz um conjunto de benchmark, então não há gráfico de evidência.
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-store-replenish-tool-card-2026-12-13.png`: `replenish_suggest` foi executada de verdade sobre a amostra incluída no repositório `samples/quickstart/input/store-replenish.csv` (execução local de `tool.execute()` + `tool.output.render()`, o mesmo caminho de construção de `samples/quickstart/run.mjs`); a sua saída foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). O diagrama de estrutura continua a ser gerado por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito à mão, claro e escuro, pode ser executado de novo); os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `retail`, `replenishment`, `inventory`, `stockout`, `store-ops`, `csv`, `perrylink`
 

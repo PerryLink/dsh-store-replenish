@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-store-replenish-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `replenish_suggest` output. The session runs the tool for real on the repo's own synthetic sample `samples/quickstart/input/store-replenish.csv` (30-day window: 16 store-SKU rows, 11 order lines, 398 units, ¥4,768.80, 2 stockout risks, 1 slow-moving), followed by `replenish_plan`, the same construction path as `samples/quickstart/run.mjs`. `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.9. Generated banner/flow/demo images stay in `docs/assets/` as illustrative mockups. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed

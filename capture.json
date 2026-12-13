@@ -1,0 +1,63 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-store-replenish",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check",
+    "$ pnpm test"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check",
+    "pnpm test"
+  ],
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-store-replenish-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": false,
+      "input": "samples/quickstart/input/store-replenish.csv",
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:41:11.559Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-store-replenish-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-store-replenish-20261213/session.v4.jsonl",
+      "tool": "replenish_suggest",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/spec-dsh-store-replenish.json",
+      "session_builder": "make-session.mjs (validated through the shipped v4 reader restoreReleasedV4Artifact) then build-sessions.mjs into an isolated DSH_HOME",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-store-replenish-20261213 replenish_suggest 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-store-replenish-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-store-replenish.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"replenish_suggest\"]",
+        "card_state_ok": "[data-tool=\"replenish_suggest\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"replenish_suggest\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"replenish_suggest\"]) count == 1",
+        "card data-state == \"ok\"",
+        "card innerText contains \"replenish_suggest\"",
+        "card innerText contains \"samples/quickstart/input/store-replenish.csv\"",
+        "card innerText contains \"replenishment suggestions (30d): 16 store-SKU row(s), 11 order line(s), 398 unit(s), 4,768.80; 2 stockout risk(s), 1 slow-moving\"",
+        "session fixture carries 2 tool/result text(s) byte-identical to tool.output.render()",
+        "0 page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "d9c059dc08343d9f2dc4ae8fbc181bf5d214ae4064e29d4c48d70dfd02aa1548",
+      "image_bytes": 112092,
+      "session_fixture_sha256": "f2e4733cb87d88709788c731be5e26de21614b50a2d1f5fe751cb5f484f16ac2",
+      "spec_sha256": "ff56e27fea177c19a5da0101c4371e43b03f07ccf38936039f2cdb8d1eeb31d6",
+      "alt": "dsh-store-replenish real tool-result card: the replenish_suggest call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine replenishment suggestion summary (30-day window: 16 store-SKU rows, 11 order lines, 398 units, ¥4,768.80, 2 stockout risks, 1 slow-moving)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>replenish_suggest</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/store-replenish.csv</code> and the output is the tool's genuine replenishment suggestion summary (30-day window: 16 store-SKU rows, 11 order lines, 398 units, ¥4,768.80, 2 stockout risks, 1 slow-moving). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-store-replenish-tool-card-2026-12-13.png"
+}

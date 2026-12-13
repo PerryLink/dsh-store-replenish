@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-en-light.webp" width="100%" alt="dsh-store-replenish बैनर: एक स्टोर-SKU पंक्ति (Shanghai Jing'an, SKU-SN-001: दैनिक 10, स्टॉक 20, ट्रांज़िट 10, MOQ 24) को स्टॉक-लेवल गेज पर नापकर लक्ष्य 100, उपलब्ध 30 और खाई 70 मिलती है, फिर MOQ सीढ़ी से 24 की 3 पैक बनती हैं, यानी सुझाव 72 इकाई और अनुमानित मूल्य 928.80">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-tool-card-2026-12-13.png" width="100%" alt="dsh-store-replenish का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में replenish_suggest कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और पुनःपूर्ति सुझाव सारांश (30-दिन विंडो: 16 स्टोर-SKU पंक्तियाँ, 11 ऑर्डर पंक्तियाँ, 398 यूनिट, 4,768.80, 2 स्टॉकआउट जोखिम, 1 स्लो-मूविंग)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>replenish_suggest</code> टूल-परिणाम का Web UI रेंडर — इनपुट रेपो में शामिल नमूना <code>samples/quickstart/input/store-replenish.csv</code> है और आउटपुट पुनःपूर्ति सुझाव सारांश (30-दिन विंडो: 16 स्टोर-SKU पंक्तियाँ, 11 ऑर्डर पंक्तियाँ, 398 यूनिट, 4,768.80, 2 स्टॉकआउट जोखिम, 1 स्लो-मूविंग)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-store-replenish
 
@@ -365,9 +364,9 @@ node scripts/gate.mjs                    # lint + स्वीकृति + ACC
 node samples/quickstart/run.mjs --check  # कृत्रिम नमूना, quickstart ok छापना चाहिए
 ```
 
-TypeScript सोर्स `src/` में है (`src/core/` में CSV पार्सिंग, पुनःपूर्ति गणना, MOQ पूर्णांकन, पूर्णांक-पैसे धन, निर्यात और पथ सुरक्षा; `src/plugin/` में होस्ट सतह और टूल पंजीकरण), बिल्ड आउटपुट `lib/` में; साथ आया नमूना `samples/quickstart/` में। मौजूदा संस्करण `0.2.1` (`package.json` के अनुरूप)। टेस्ट `node --test test/*.test.mjs` से चलते हैं; सार्वजनिक नमूना न होने पर skip सामान्य है, विफलता नहीं।
+TypeScript सोर्स `src/` में है (`src/core/` में CSV पार्सिंग, पुनःपूर्ति गणना, MOQ पूर्णांकन, पूर्णांक-पैसे धन, निर्यात और पथ सुरक्षा; `src/plugin/` में होस्ट सतह और टूल पंजीकरण), बिल्ड आउटपुट `lib/` में; साथ आया नमूना `samples/quickstart/` में। मौजूदा संस्करण `0.2.9` (`package.json` के अनुरूप)। टेस्ट `node --test test/*.test.mjs` से चलते हैं; सार्वजनिक नमूना न होने पर skip सामान्य है, विफलता नहीं।
 
-शीर्ष बैनर और संरचना आरेख दोनों [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (बैनर Python + Pillow से रेंडर होने वाला 1440×576 webp है, आरेख हाथ से लिखा SVG है; CJK फ़ॉन्ट न मिले तो स्क्रिप्ट स्पष्ट त्रुटि के साथ रुकती है): `python scripts/gen-readme-assets.py` दोबारा चलाया जा सकता है और `docs/assets/dsh-store-replenish-hero-{zh,en}-{light,dark}.webp` तथा `docs/assets/dsh-store-replenish-flow-v5-{light,dark}.svg` लिखता है। आरेखों की हर संख्या `samples/quickstart/expected/result.json` से पढ़ी जाती है, इसलिए वे गोल्डन फ़ाइल से अलग नहीं हो सकतीं। इस रेपो में कोई benchmark डेटासेट नहीं है, इसलिए evidence ग्राफ़ नहीं है।
+README का hero अब **वास्तविक टूल-परिणाम कार्ड स्क्रीनशॉट** है, `docs/assets/dsh-store-replenish-tool-card-2026-12-13.png`: `replenish_suggest` रेपो में शामिल नमूने `samples/quickstart/input/store-replenish.csv` पर वास्तव में चलाया गया (`tool.execute()` + `tool.output.render()` का स्थानीय निष्पादन, `samples/quickstart/run.mjs` वाला ही निर्माण-पथ); इसका आउटपुट `make-session.mjs` से होस्ट-सत्यापित v4 सत्र fixture बना, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। संरचना आरेख अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनता है (हाथ से लिखा SVG, हल्का/गहरा, दोबारा चलाया जा सकता है); पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `retail`, `replenishment`, `inventory`, `stockout`, `store-ops`, `csv`, `perrylink`
 

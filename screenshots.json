@@ -12,5 +12,38 @@
     "log_sha256": "cc34a46265ece93c098e32c8df3c3c7ce565c23f25561b5c681e285281418409",
     "image_sha256": "af9d4c0d7e538f399e209f4275eebf0e75933b430301ce91c257f7556de02470",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-store-replenish-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-store-replenish real tool-result card: the replenish_suggest call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine replenishment suggestion summary (30-day window: 16 store-SKU rows, 11 order lines, 398 units, ¥4,768.80, 2 stockout risks, 1 slow-moving)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>replenish_suggest</code> tool result — the input is the repo's own bundled sample <code>samples/quickstart/input/store-replenish.csv</code> and the output is the tool's genuine replenishment suggestion summary (30-day window: 16 store-SKU rows, 11 order lines, 398 units, ¥4,768.80, 2 stockout risks, 1 slow-moving). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "input_constructed": false,
+    "input": "samples/quickstart/input/store-replenish.csv",
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:41:11.559Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/toolview-store-replenish-20261213/session.v4.jsonl",
+    "session_id": "toolview-store-replenish-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/scripts/capture-real.mjs <token-url-file> toolview-store-replenish-20261213 replenish_suggest 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/shots/dsh-store-replenish-tool-card-2026-12-13.png 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-uu/facts/facts-dsh-store-replenish.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"replenish_suggest\"]",
+      "card_state_ok": "[data-tool=\"replenish_suggest\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"replenish_suggest\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"replenish_suggest\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"replenish_suggest\"",
+      "card innerText contains \"samples/quickstart/input/store-replenish.csv\"",
+      "card innerText contains \"replenishment suggestions (30d): 16 store-SKU row(s), 11 order line(s), 398 unit(s), 4,768.80; 2 stockout risk(s), 1 slow-moving\"",
+      "session fixture carries 2 tool/result text(s) byte-identical to tool.output.render()",
+      "0 page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "d9c059dc08343d9f2dc4ae8fbc181bf5d214ae4064e29d4c48d70dfd02aa1548",
+    "image_bytes": 112092
   }
 ]

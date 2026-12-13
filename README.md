@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-hero-zh-light.webp" width="100%" alt="dsh-store-replenish 横幅：一条门店-SKU 行（上海静安店 SKU-SN-001，日均 10 件、库存 20、在途 10、起订量 24）在库存量尺上量出目标 100、可用 30、缺口 70，再沿起订量阶梯压成 3 包 24 件，得到建议 72 件、预估 ¥928.80">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-store-replenish/main/docs/assets/dsh-store-replenish-tool-card-2026-12-13.png" width="100%" alt="dsh-store-replenish 真实工具结果卡片：DeepSeek Harness Web UI 中 replenish_suggest 工具调用展开后的输入参数与工具真实返回的补货建议摘要（30 天窗口：16 个门店-SKU 行、11 条补货订单行、398 件、4,768.80，2 个缺货风险、1 个滞销）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>replenish_suggest</code> 工具结果的真实渲染——输入为仓自带样例 <code>samples/quickstart/input/store-replenish.csv</code>，输出是工具真实返回的补货建议摘要（30 天窗口：16 个门店-SKU 行、11 条补货订单行、398 件、4,768.80，2 个缺货风险、1 个滞销）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-store-replenish
 
@@ -349,9 +348,9 @@ node scripts/gate.mjs                    # lint + acceptance + ACCEPTANCE.csv �
 node samples/quickstart/run.mjs --check  # 合成样例，应输出 quickstart ok
 ```
 
-TypeScript 源码在 `src/`（`src/core/` 负责 CSV 解析、补货计算、MOQ 取整、整数分金额、导出与路径安全；`src/plugin/` 负责宿主面与工具注册），构建产物在 `lib/`；随包样例在 `samples/quickstart/`。当前版本 `0.2.7`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败。
+TypeScript 源码在 `src/`（`src/core/` 负责 CSV 解析、补货计算、MOQ 取整、整数分金额、导出与路径安全；`src/plugin/` 负责宿主面与工具注册），构建产物在 `lib/`；随包样例在 `samples/quickstart/`。当前版本 `0.2.9`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败。
 
-开头 hero 与结构图都由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（hero 用 Python + Pillow 渲染成 1440×576 的 webp，结构图是手写 SVG，缺 CJK 字体会直接报错退出）：`python scripts/gen-readme-assets.py` 可重复执行，输出 `docs/assets/dsh-store-replenish-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-store-replenish-flow-v5-{light,dark}.svg`；图里的数字直接读 `samples/quickstart/expected/result.json`，不会和金标漂移。本仓没有 benchmark 数据集，因此不画 evidence 图。
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-store-replenish-tool-card-2026-12-13.png`：`replenish_suggest` 在仓自带样例 `samples/quickstart/input/store-replenish.csv` 上真实运行（本地执行 `tool.execute()` 与 `tool.output.render()`，与 `samples/quickstart/run.mjs` 同一条构造路径），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，深浅双版，可重复执行）；旧的 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `retail`, `replenishment`, `inventory`, `stockout`, `store-ops`, `csv`, `perrylink`
 
