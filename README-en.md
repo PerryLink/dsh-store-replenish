@@ -15,10 +15,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-store-replenish?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-store-replenish)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-store-replenish/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-store-replenish/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-store-replenish?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-store-replenish/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-store-replenish?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-store-replenish)
@@ -122,6 +122,7 @@ store,sku,name,sales_qty,stock_qty,in_transit,safety_days,cycle_days,moq,unit_pr
 
 - **Sales window**: `sales_qty` is cumulative demand **inside the declared window** in the same unit as stock. The window is the `window_days` tool argument, default 30.
 - **Numbers**: sales, stock, in-transit, safety days, cycle days, MOQ and unit price are non-negative integers; MOQ is at least 1; safety and cycle days are capped at 3650; price is integer **cents**. Negative, fractional, empty or out-of-range values are `E_REPL_QTY`.
+- **Alias semantics**: the English `unit_price` / `price` and Chinese `单价` aliases also map to `unit_price_cents`, but values are parsed as integer **cents** (never converted from yuan); the `近30天销量` alias for `sales_qty` only affects header matching — the window is still the `window_days` argument.
 - **Store-SKU**: a `(store, SKU)` pair may appear once per file; different stores may carry the same SKU.
 - **Size and source**: up to 20 MB per file — split by store or category beyond that. The source is the local CSV the user names; it is read-only and never modified.
 
@@ -323,7 +324,7 @@ No. CSV input only; it does not raise purchase orders, call ERP/POS/WMS or send 
 - **The window is declared:** `sales_qty` covers `window_days` days; the tool does not fetch history.
 - **Turnover is a flag:** slow-moving uses a 60-day threshold only; stop-buy, clearance or returns are your decision.
 - **CSV only:** no Excel/PDF/images and no OCR.
-- **No formula-injection scrubbing:** the exported CSV applies RFC 4180 quoting only and does not strip Excel formula prefixes; do not open untrusted CSVs directly in Excel.
+- Exported CSV uses RFC 4180 quoting and neutralises Excel formula prefixes with a leading `'` (plain numbers stay numeric).
 - **Integer measures:** integer units and integer cents only; no split cases, weighed goods or decimal measures.
 - **Public/synthetic only:** alpha/partial, not counted, no GA or production-readiness claim; only `PS1-QS01` is `counted=true` in `ACCEPTANCE.csv`.
 
@@ -341,7 +342,7 @@ This plugin **does not interfere** with other plugins:
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`package.json` `engines.dsh`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` `engines.dsh`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Platforms | Anywhere DSH runs; local files only |
 | Data | No network, no model call, no upload |

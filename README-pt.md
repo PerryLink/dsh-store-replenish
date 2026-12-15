@@ -15,10 +15,10 @@ Plugin de cálculo de reposição para o DeepSeek Harness: `média diária × (d
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-store-replenish?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-store-replenish)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-store-replenish/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-store-replenish/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-store-replenish?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-store-replenish/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-store-replenish?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-store-replenish)
@@ -321,7 +321,7 @@ Não. Apenas CSV; não emite pedidos de compra, não chama ERP/POS/WMS e não en
 - **A janela é declarada:** `sales_qty` cobre `window_days` dias; a ferramenta não busca histórico.
 - **Giro é uma marcação:** baixo giro usa só o limite de 60 dias; retirar, liquidar ou devolver é decisão sua.
 - **Somente CSV:** não lê Excel/PDF/imagens e não faz OCR.
-- **Sem limpeza de injeção de fórmula:** o CSV exportado aplica apenas aspas RFC 4180 e não remove prefixos de fórmula do Excel; não abra CSV de origem desconhecida direto no Excel.
+- O CSV exportado aplica aspas RFC 4180 e neutraliza prefixos de fórmula do Excel com um `'` inicial (números simples permanecem numéricos).
 - **Medidas inteiras:** apenas unidades inteiras e centavos inteiros; sem caixas fracionadas, produtos a peso ou medidas decimais.
 - **Apenas público/sintético:** alpha/partial, not counted, sem alegação de GA ou produção; só `PS1-QS01` é `counted=true` em `ACCEPTANCE.csv`.
 
@@ -339,7 +339,7 @@ Este plugin **não interfere** em outros plugins:
 
 | Superfície | Estado |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` do `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` do `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Plataformas | Onde o DSH rodar; apenas arquivos locais |
 | Dados | Sem rede, sem chamada a modelo, sem upload |

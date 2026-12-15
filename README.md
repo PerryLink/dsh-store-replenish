@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-store-replenish?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-store-replenish)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-store-replenish/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-store-replenish/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-store-replenish?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-store-replenish/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-store-replenish?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-store-replenish)
@@ -116,6 +116,7 @@ dsh plugin --profile <profile> add dsh-store-replenish
 - **表头**：`store,sku,name,sales_qty,stock_qty,in_transit,safety_days,cycle_days,moq,unit_price_cents`。也接受中文别名（`门店 / SKU / 品名 / 销量 / 当前库存 / 在途 / 安全天数 / 补货周期天数 / 起订量 / 单价分`）；`name`（品名）可省略，省略时用 SKU 代替；多出的列会被忽略。
 - **销量窗口**：`sales_qty` 是**统计窗口内**的累计销量，单位与库存一致（件/瓶/包）。窗口由工具的 `window_days` 声明，默认 30 天。
 - **数值**：销量、当前库存、在途、安全天数、补货周期天数、起订量、单价分都必须是**非负整数**；起订量至少 1；安全天数与补货周期天数上限 3650；单价是整数**分**。负数、小数、空值或超范围一律 `E_REPL_QTY`。
+- **别名语义**：英文别名 `unit_price` / `price` 与中文 `单价` 也映射到 `unit_price_cents`，但值一律按整数**分**解析（不会按元换算）；`sales_qty` 的 `近30天销量` 别名只影响表头识别，统计窗口仍由 `window_days` 决定。
 - **门店-SKU**：同一文件内 `(门店, SKU)` 不能重复；不同门店可以卖同一个 SKU。
 - **大小与来源**：单个文件 ≤ 20 MB，超过请按门店或品类拆文件；来源是用户自己指定的本地 CSV，原文件只读，不会被修改。
 
@@ -305,7 +306,7 @@ PS1-QS01,quickstart golden,1/1,1,true,synthetic/quickstart,true
 - **销量窗口是声明的**：`sales_qty` 代表 `window_days` 天的累计销量；工具不会自动取历史数据。
 - **周转是标记不是决策**：滞销只按 60 天阈值标记；是否停采、清仓或退货由你决定。
 - **CSV only**：不读 Excel / PDF / 图片，不做 OCR。
-- **不做公式注入清洗**：导出 CSV 只做 RFC 4180 引号转义，不做 Excel 公式前缀清洗；不要用 Excel 直接打开来源不明的 CSV。
+- 导出 CSV 在对逗号、引号、换行做 RFC 4180 转义的同时，会对以 `=`、`+`、`-`、`@`、制表/回车/换行开头的公式形态文本加 `'` 前缀（普通数字保持不变）。
 - **整数计量**：数值按整数件与整数分处理；不处理拆零、称重或小数计量。
 - **仅公开 / 合成样例**：alpha / partial、not counted，不作 GA 或生产可用声明；`ACCEPTANCE.csv` 只有 `PS1-QS01` 是 `counted=true`。
 
@@ -323,7 +324,7 @@ PS1-QS01,quickstart golden,1/1,1,true,synthetic/quickstart,true
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`） |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`） |
 | Node | `>=24.9.0 <25`（`.nvmrc`：24） |
 | 平台 | 任何 DSH 可运行处；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
