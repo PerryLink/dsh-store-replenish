@@ -2,9 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.10] - 2026-12-15
+
 ### Fixed
 
-- Docs: the Hindi README now uses the standard version-declaration wording (वर्तमान संस्करण, `0.2.9`), matching the other four editions. No code/API change.
+- Release 0.2.10: five-language README current-version lines (including the Hindi standard wording) now match `package.json` at 0.2.10.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
 
 ## [0.2.9] - 2026-12-13
 
