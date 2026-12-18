@@ -10,7 +10,7 @@
 
 Plugin de cálculo de reposición para DeepSeek Harness: `media diaria × (días de ciclo + días de seguridad) − existencias − en tránsito`, redondeado hacia arriba al MOQ, con marcas de baja rotación y de riesgo de ruptura. Todo local, sin dependencias en tiempo de ejecución, sin red y sin generar pedidos de compra.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -364,7 +364,7 @@ node scripts/gate.mjs                    # lint + aceptación + cada fila de ACC
 node samples/quickstart/run.mjs --check  # muestra sintética, debe imprimir quickstart ok
 ```
 
-El código TypeScript está en `src/` (`src/core/` contiene el análisis de CSV, el cálculo de reposición, el redondeo al MOQ, el dinero en céntimos enteros, la exportación y la seguridad de rutas; `src/plugin/` contiene la cara del host y el registro de herramientas); la compilación sale a `lib/`; la muestra incluida está en `samples/quickstart/`. Versión actual `0.2.10` (coincide con `package.json`). Las pruebas se ejecutan con `node --test test/*.test.mjs`; los skip por falta de una muestra pública son normales, no fallos.
+El código TypeScript está en `src/` (`src/core/` contiene el análisis de CSV, el cálculo de reposición, el redondeo al MOQ, el dinero en céntimos enteros, la exportación y la seguridad de rutas; `src/plugin/` contiene la cara del host y el registro de herramientas); la compilación sale a `lib/`; la muestra incluida está en `samples/quickstart/`. Versión actual `0.2.11` (coincide con `package.json`). Las pruebas se ejecutan con `node --test test/*.test.mjs`; los skip por falta de una muestra pública son normales, no fallos.
 
 El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-store-replenish-tool-card-2026-12-13.png`: `replenish_suggest` se ejecutó de verdad sobre la muestra incluida en el repositorio `samples/quickstart/input/store-replenish.csv` (ejecución local de `tool.execute()` + `tool.output.render()`, la misma ruta de construcción que `samples/quickstart/run.mjs`); su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). El diagrama de estructura sigue generándose con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, claro y oscuro, se puede volver a ejecutar); los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
