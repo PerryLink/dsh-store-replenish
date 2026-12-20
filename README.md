@@ -349,7 +349,7 @@ node scripts/gate.mjs                    # lint + acceptance + ACCEPTANCE.csv �
 node samples/quickstart/run.mjs --check  # 合成样例，应输出 quickstart ok
 ```
 
-TypeScript 源码在 `src/`（`src/core/` 负责 CSV 解析、补货计算、MOQ 取整、整数分金额、导出与路径安全；`src/plugin/` 负责宿主面与工具注册），构建产物在 `lib/`；随包样例在 `samples/quickstart/`。当前版本 `0.2.11`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败。
+TypeScript 源码在 `src/`（`src/core/` 负责 CSV 解析、补货计算、MOQ 取整、整数分金额、导出与路径安全；`src/plugin/` 负责宿主面与工具注册），构建产物在 `lib/`；随包样例在 `samples/quickstart/`。当前版本 `0.2.12`（与 `package.json` 一致）。测试用 `node --test test/*.test.mjs`；公开样本缺失导致的 skip 属正常，不是失败。
 
 README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-store-replenish-tool-card-2026-12-13.png`：`replenish_suggest` 在仓自带样例 `samples/quickstart/input/store-replenish.csv` 上真实运行（本地执行 `tool.execute()` 与 `tool.output.render()`，与 `samples/quickstart/run.mjs` 同一条构造路径），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，深浅双版，可重复执行）；旧的 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
