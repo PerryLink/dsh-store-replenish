@@ -23,6 +23,7 @@
     "LICENSE",
     "NOTICE",
     "THIRD-PARTY-NOTICES",
+    "docs/*.md",
     "docs/assets",
     "CHANGELOG.md",
     "icon.svg",
