@@ -67,7 +67,7 @@ dsh plugin add dsh-store-replenish
 ## संगतता
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · शून्य रनटाइम निर्भरताएँ
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · शून्य रनटाइम निर्भरताएँ
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

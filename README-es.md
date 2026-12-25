@@ -67,7 +67,7 @@ Funciona listo para usar sin archivo de configuración. Establece `DSH_STORE_REP
 ## Compatibilidad
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Cero dependencias de ejecución
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · Cero dependencias de ejecución
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
