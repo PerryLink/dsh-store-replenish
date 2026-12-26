@@ -40,7 +40,7 @@ test('a symlinked export directory is re-anchored on its realpath', async (t) =>
   const real = path.join(dir, 'real')
   const link = path.join(dir, 'link')
   await mkdir(real)
-  await symlink(real, link, 'dir')
+  await symlink(real, link, process.platform === 'win32' ? 'junction' : 'dir')
   const file = await safeExportPath(link, 'ok.csv')
   assert.ok(file.startsWith(`${await realpath(real)}${path.sep}`), file)
 })
