@@ -8,6 +8,11 @@
 
 ![dsh-store-replenish 工具卡片](docs/assets/dsh-store-replenish-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 用这份 2 门店 × 8 SKU 的销售库存表，按 30 天窗口算补货建议，汇总成门店补货单并导出补货 CSV。
+
 ## 简介
 
 `dsh-store-replenish` 是面向零售连锁与多门店运营的 DeepSeek Harness（DSH）本地补货计算插件。它直接读取门店-SKU 销售与库存 CSV，按目标库存与最小起订量（MOQ）向上取整规则生成补货建议、标记断货与滞销风险，并可按门店汇总输出补货单与标准 13 列 CSV。
@@ -29,6 +34,11 @@ dsh plugin add dsh-store-replenish
 插件将读取自带样例 `samples/quickstart/input/store-replenish.csv`，计算各 SKU 补货量与断货风险，并导出补货表至 `$DSH_HOME/dsh-store-replenish/exports/`。
 
 ![dsh-store-replenish 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -67,7 +77,7 @@ dsh plugin add dsh-store-replenish
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 零运行时依赖
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 零运行时依赖
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

@@ -14,5 +14,14 @@ export function resolveBaseDir(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 export async function apply(ctx: Context): Promise<void> {
-  for (const tool of createTools({ baseDir: resolveBaseDir() })) ctx.tools.register(tool)
+  const registerTools = () => {
+    const disposers = createTools({ baseDir: resolveBaseDir() }).map((tool) => ctx.tools.register(tool))
+    return () => {
+      for (let i = disposers.length - 1; i >= 0; i -= 1) {
+        if (typeof disposers[i] === 'function') disposers[i]()
+      }
+    }
+  }
+  if (typeof ctx.effect === 'function') ctx.effect(registerTools, 'dsh-store-replenish: tools')
+  else registerTools()
 }
