@@ -14,6 +14,8 @@ export function resolveBaseDir(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 export async function apply(ctx: Context): Promise<void> {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const registerTools = () => {
     const disposers = createTools({ baseDir: resolveBaseDir() }).map((tool) => ctx.tools.register(tool))
     return () => {
